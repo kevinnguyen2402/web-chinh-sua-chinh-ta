@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang web chỉnh sửa chính tả</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Nhúng file CSS từ thư mục static vào để trang trí giao diện -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Tiêu đề trên cùng, có khung viền giống wireframe -->
+    <header class="top-header">
+        <h1>Trang web chỉnh sửa chính tả</h1>
+    </header>
+
+    <div class="main-container">
+        <!-- CỘT TRÁI: Dùng cho form Nhập liệu và Show Log -->
+        <div class="left-col">
+            <label for="inputText" class="label-text">Giới hạn 50 từ có thể nhập vào TEXT</label>
+
+            <!-- Phần tử hiển thị số lượng từ hiện tại -->
+            <div class="word-counter">Số từ: <span id="wordCount">0</span>/50</div>
+
+            <!-- Ô nhập (textarea) để người dùng gõ văn bản vào -->
+            <textarea id="inputText" class="text-box"
+                placeholder="Ví dụ: hom nay toi rat vuiiiii vi ko phai di lam..."></textarea>
+
+            <!-- Nút bấm yêu cầu chuẩn hóa -->
+            <button id="processBtn" class="action-btn">BUTTON</button>
+
+            <!-- Khung chứa để đổ các text giải thích (Showcase code chạy) -->
+            <div class="log-box">
+                <div class="box-title">Showcase code chạy</div>
+                <div id="logContent" class="log-content"></div>
+            </div>
+        </div>
+
+        <!-- CỘT PHẢI: Trực quan hóa quy trình tiến trình A-B-C-D và Hiện kết quả -->
+        <div class="right-col">
+
+            <!-- Khu vực hiện 4 hộp A, B, C, D được nối với nhau -->
+            <div class="pipeline-container">
+                <span class="pipeline-label">1 trong nhiều kết quả &rarr;</span>
+                <div class="pipeline-boxes">
+                    <div class="step-box" id="stepA">
+                        <div class="step-title">A</div>
+                        <div class="step-desc">Tách từ</div>
+                        <div class="step-text" id="textA"></div>
+                    </div>
+                    <div class="step-box" id="stepB">
+                        <div class="step-title">B</div>
+                        <div class="step-desc">Cụm từ</div>
+                        <div class="step-text" id="textB"></div>
+                    </div>
+                    <div class="step-box" id="stepC">
+                        <div class="step-title">C</div>
+                        <div class="step-desc">Từ lặp</div>
+                        <div class="step-text" id="textC"></div>
+                    </div>
+                    <div class="step-box" id="stepD">
+                        <div class="step-title">D</div>
+                        <div class="step-desc">Viết tắt</div>
+                        <div class="step-text" id="textD"></div>
+                    </div>
+                    <div class="step-box" id="stepE">
+                        <div class="step-title">E</div>
+                        <div class="step-desc">Thêm dấu</div>
+                        <div class="step-text" id="textE"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thiết kế mũi tên chĩa xuống mô phỏng luồng thông tin -->
+            <div class="arrow-down-container">
+                <div class="arrow-down">&#8659;</div>
+            </div>
+
+            <!-- Ô in kết quả phân tích thu được từ back-end -->
+            <div class="result-box">
+                <div class="box-title">In kết quả đã chuẩn hóa</div>
+                <div id="resultContent" class="result-content">Kết quả sẽ hiển thị ở đây...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Đoạn lệnh JavaScript xử lý giao tiếp ở máy khách (Trình duyệt) -->
+    <script>
+        // DOM: Lấy các element trên giao diện
+        const inputText = document.getElementById("inputText");
+        const processBtn = document.getElementById("processBtn");
+        const logContent = document.getElementById("logContent");
+        const resultContent = document.getElementById("resultContent");
+        const wordCountSpan = document.getElementById("wordCount");
+
+        // Gọi sự kiện mỗi khi người dùng Gõ phím để đếm số từ trực tiếp (Live đếm)
+        inputText.addEventListener('input', () => {
+            const text = inputText.value.trim();
+            // Tách các từ phân cách bởi ký tự khoảng trắng
+            const words = text === "" ? [] : text.split(/\s+/);
+            const count = words.length;
+
+            // Cập nhật số liệu hiển thị
+            wordCountSpan.innerText = count;
+
+            if (count > 50) {
+                // Đổi hiển thị báo lỗi nếu vượt qua 50 từ
+                wordCountSpan.style.color = "red";
+                inputText.style.borderColor = "red";
+            } else {
+                wordCountSpan.style.color = "#555";
+                inputText.style.borderColor = "#333";
+            }
+        });
+
+        // Gán sự kiện On-Click cho nút "BUTTON"
+        processBtn.addEventListener('click', () => {
+            const text = inputText.value.trim();
+
+            // Xử lý Validation 1: không được trống
+            if (!text) {
+                alert("Vui lòng nhập văn bản cần chuẩn hóa!");
+                return;
+            }
+
+            // Xử lý Validation 2: Số loại từ vượt 50 hạn mức
+            const wordCount = text.split(/\s+/).length;
+            if (wordCount > 50) {
+                alert("Văn bản của bạn nhập quá giới hạn 50 từ. Vui lòng nhập ngắn hơn.");
+                return;
+            }
+
+            // UI: Cập nhật nội dung tạm thời để chờ đợi kết quả tải từ backend
+            processBtn.innerText = "ĐANG CHỜ...";
+            processBtn.disabled = true; // Khoá nút để cấm nhấp đúp
+            logContent.innerHTML = "<em>Đang gửi tới máy chủ Python để xử lý...</em><br>";
+            resultContent.innerHTML = "";
+
+            // Fetch Data đến Restful API của Flask backend
+            fetch('/process', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ text: text })
+            })
+                .then(response => response.json()) // Chuyển String gửi về thành object JSON
+                .then(data => {
+                    if (data.error) {
+                        // Nếu backend ném lỗi
+                        alert("LỖI: " + data.error);
+                    } else {
+                        // Nếu Backend trả về thành công
+                        // 1. In phần log quá trình phân tích code chạy ra màn hình log box
+                        logContent.innerHTML = data.logs.join("<br><br>");
+
+                        // 2. In phần văn bản xử lý hoàn chỉnh ra phần result box
+                        resultContent.innerHTML = `<span style="color: blue; font-weight: bold;">${data.result}</span>`;
+
+                        // 3. Hiển thị văn bản thay đổi ở các giai đoạn A, B, C, D, E
+                        document.getElementById("textA").innerText = data.steps.A;
+                        document.getElementById("textB").innerText = data.steps.B;
+                        document.getElementById("textC").innerText = data.steps.C;
+                        document.getElementById("textD").innerText = data.steps.D;
+                        document.getElementById("textE").innerText = data.steps.E;
+                    }
+                })
+                .catch(err => {
+                    // Trong trường hợp rớt kết nối hoặc lỗi Exception
+                    console.error("Lỗi:", err);
+                    logContent.innerHTML = "<span style='color:red'>Có lỗi xảy ra khi kết nối máy chủ Python. Bạn đã bật app.py chưa?</span>";
+                })
+                .finally(() => {
+                    // Giải phóng nút nhấn trở lại trạng thái cũ 
+                    processBtn.innerText = "BUTTON";
+                    processBtn.disabled = false;
+                });
+        });
+    </script>
+</body>
+
+</html>

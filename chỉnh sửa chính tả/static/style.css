@@ -1,0 +1,427 @@
+/* =========================================
+   HỆ THỐNG THIẾT KẾ & BIẾN SỐ (VARIABLES)
+   Lưu trữ các giá trị màu sắc, bóng đổ, bo góc dùng chung để dễ quản lý
+   ========================================= */
+:root {
+    --primary: #6366f1;
+
+    --primary-light: #818cf8;
+
+    --primary-dark: #4f46e5;
+
+    --secondary: #ec4899;
+
+    --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+
+    --card-bg: rgba(255, 255, 255, 0.85);
+
+    --text-main: #1e293b;
+
+    --text-muted: #64748b;
+
+    --glass-border: rgba(255, 255, 255, 0.5);
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    --radius: 16px;
+
+}
+
+/* =========================================
+   PHONG CÁCH CƠ BẢN (BASE STYLES)
+   Thiết lập Reset CSS và các kiểu mặc định cho body
+   ========================================= */
+* {
+    box-sizing: border-box;
+    /* Đảm bảo padding không làm tăng kích thước phần tử */
+    margin: 0;
+    /* Xóa lề mặc định */
+    padding: 0;
+    /* Xóa đệm mặc định */
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    /* Sử dụng font chữ hiện đại Outfit */
+    background: var(--bg-gradient);
+    /* Áp dụng nền gradient đã khai báo ở trên */
+    color: var(--text-main);
+    /* Áp dụng màu chữ chính */
+    min-height: 100vh;
+    /* Chiều cao tối thiểu bằng toàn bộ màn hình */
+    padding: 40px 20px;
+    /* Khoảng cách đệm xung quanh nội dung */
+    display: flex;
+    /* Sử dụng Flexbox để căn giữa */
+    flex-direction: column;
+    /* Sắp xếp nội dung theo chiều dọc */
+    align-items: center;
+    /* Căn giữa theo chiều ngang */
+    line-height: 1.6;
+    /* Độ giãn dòng cho văn bản */
+}
+
+/* =========================================
+   PHẦN ĐẦU TRANG (HEADER)
+   Thiết kế khung tiêu đề chính của trang web
+   ========================================= */
+.top-header {
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+    padding: 30px;
+    background: var(--card-bg);
+    /* Nền trắng trong suốt */
+    backdrop-filter: blur(12px);
+    /* Hiệu ứng làm mờ nền phía sau (glassmorphism) */
+    border: 1px solid var(--glass-border);
+    /* Viền mảnh trong suốt */
+    border-radius: var(--radius);
+    /* Bo góc khung */
+    box-shadow: var(--shadow-md);
+    /* Hiệu ứng bóng đổ */
+    margin-bottom: 30px;
+    /* Khoảng cách với nội dung bên dưới */
+    transition: transform 0.3s ease;
+    /* Hiệu ứng mượt khi di chuột vào */
+}
+
+.top-header:hover {
+    transform: translateY(-2px);
+    /* Nhấc nhẹ khung lên khi di chuột vào */
+}
+
+.top-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    /* Hiệu ứng chữ đổi màu Gradient từ tím sang hồng */
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    /* Cắt nền theo hình chữ */
+    -webkit-text-fill-color: transparent;
+    /* Làm trong suốt màu chữ gốc để lộ nền gradient */
+    letter-spacing: -0.5px;
+    /* Thu hẹp khoảng cách chữ cho hiện đại */
+}
+
+/* =========================================
+   BỐ CỤC CHÍNH (MAIN LAYOUT)
+   Chia trang web thành 2 cột: nhập liệu và kết quả
+   ========================================= */
+.main-container {
+    display: grid;
+    /* Sử dụng Grid layout */
+    grid-template-columns: 1fr 1.2fr;
+    /* Chia 2 cột tỷ lệ 1 và 1.2 */
+    gap: 30px;
+    /* Khoảng cách giữa 2 cột */
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Responsive: Chuyển về 1 cột khi màn hình nhỏ hơn 900px */
+@media (max-width: 900px) {
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- CỘT BÊN TRÁI: KHU VỰC NHẬP LIỆU --- */
+.left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.label-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Ô đếm số từ */
+.word-counter {
+    background: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    width: fit-content;
+    margin: 0 auto;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #edf2f7;
+}
+
+/* Ô nhập văn bản (textarea) */
+.text-box {
+    width: 100%;
+    height: 180px;
+    padding: 20px;
+    border-radius: var(--radius);
+    border: 2px solid transparent;
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-md);
+    font-size: 16px;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+    resize: none;
+    /* Không cho phép người dùng kéo giãn kích thước */
+    outline: none;
+    /* Xóa đường viền mặc định của trình duyệt */
+}
+
+/* Hiệu ứng khi đang gõ chữ */
+.text-box:focus {
+    border-color: var(--primary-light);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    /* Tạo vòng aura nhạt bao quanh */
+}
+
+.text-box::placeholder {
+    color: #cbd5e1;
+    text-align: center;
+    line-height: 140px;
+    /* Căn giữa chữ gợi ý theo chiều dọc */
+}
+
+/* Nút bấm hành động (Kiểm tra lỗi) */
+.action-btn {
+    width: 180px;
+    height: 54px;
+    align-self: center;
+    /* Căn giữa nút */
+    border-radius: 30px;
+    /* Bo tròn hoàn toàn */
+    border: none;
+    background: linear-gradient(to right, var(--primary), var(--primary-dark));
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.39);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    /* Viết hoa toàn bộ chữ */
+    letter-spacing: 1px;
+    /* Độ giãn chữ */
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+    background: linear-gradient(to right, var(--primary-light), var(--primary));
+}
+
+.action-btn:active {
+    transform: translateY(0);
+    /* Hiệu ứng nhấn xuống khi click */
+}
+
+.action-btn:disabled {
+    background: #cbd5e1;
+    /* Màu xám khi nút bị vô hiệu hóa */
+    cursor: not-allowed;
+    /* Biểu tượng chuột cấm click */
+    box-shadow: none;
+}
+
+/* Khung hiển thị nhật ký xử lý (Log) */
+.log-box {
+    background: #1e293b;
+    /* Nền tối kiểu Terminal */
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    color: #e2e8f0;
+}
+
+.log-box .box-title {
+    background: rgba(255, 255, 255, 0.05);
+    color: #94a3b8;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- CỘT BÊN PHẢI: HIỂN THỊ CÁC BƯỚC XỬ LÝ (PIPELINE) --- */
+.right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pipeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-lg);
+}
+
+.pipeline-label {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--primary);
+}
+
+/* Layout 5 ô bước xử lý */
+.pipeline-boxes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    /* 5 cột bằng nhau */
+    gap: 12px;
+}
+
+/* Từng ô bước xử lý độc lập */
+.step-box {
+    background: white;
+    padding: 16px 12px;
+    border-radius: 12px;
+    border: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.step-box:hover {
+    transform: scale(1.05);
+    /* Phóng to nhẹ khi di chuột */
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-light);
+}
+
+/* Số thứ tự bước (hình tròn) */
+.step-title {
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.step-desc {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.step-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--primary-dark);
+    text-align: center;
+    word-break: break-all;
+    /* Tự động xuống dòng nếu từ quá dài */
+}
+
+/* Mũi tên chỉ xuống */
+.arrow-down-container {
+    display: flex;
+    justify-content: center;
+    color: var(--primary);
+}
+
+.arrow-down {
+    font-size: 40px;
+    animation: bounce 2s infinite;
+    /* Hiệu ứng nhảy nhót liên tục */
+}
+
+/* Định nghĩa hiệu ứng nhảy nhót (Bounce) */
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Khung hiển thị kết quả cuối cùng */
+.result-box {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    border: 2px solid var(--primary-light);
+    /* Viền nổi bật cho phần kết quả */
+    min-height: 160px;
+}
+
+.result-box .box-title {
+    background: #f8fafc;
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+/* =========================================
+   THÀNH PHẦN NỘI DUNG (COMPONENTS CONTENT)
+   ========================================= */
+.box-title {
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Nội dung trong ô Log */
+.log-content {
+    padding: 15px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    /* Font chữ lập trình */
+    font-size: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    /* Cho phép cuộn dọc nếu nội dung quá dài */
+}
+
+/* Nội dung kết quả cuối cùng */
+.result-content {
+    padding: 30px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-main);
+    text-align: center;
+}
+
+/* Tuỳ chỉnh thanh cuộn cho khu vực Logs */
+.log-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.log-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.log-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
